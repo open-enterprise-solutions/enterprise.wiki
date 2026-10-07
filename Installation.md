@@ -1,0 +1,77 @@
+# Installation
+
+## Which build
+
+- **Nightly**: built from `develop` every night that it changed, for Windows, Linux and macOS.
+  Each new build replaces the previous one at
+  [releases/tag/nightly](https://github.com/open-enterprise-solutions/enterprise/releases/tag/nightly).
+  Take this one: it has the current platform.
+- **Tagged releases** (`v1.3.0` and earlier) are older than the nightly.
+
+Each package contains everything the programs need: the Firebird database engine, the
+PostgreSQL client and the interface translations. Nothing else has to be installed.
+
+## Windows 10/11 x64
+
+1. Download `oes-nightly-windows-x64.zip` and unpack it.
+2. Run `launcher.exe` from the `oes` folder.
+
+The programs are not code-signed. If SmartScreen stops them, click **More info → Run anyway**.
+
+## Linux x64
+
+Requires Ubuntu 22.04, Debian 12 or newer, and GTK 3 (`libgtk-3-0`). A PostgreSQL base also
+needs `libpq5`.
+
+```bash
+tar xzf oes-nightly-linux-x64.tar.gz
+cd oes
+./launcher
+```
+
+## macOS 14+ on Apple Silicon
+
+1. Open `oes-nightly-macos-arm64.dmg` and drag the **whole `OES` folder** to Applications. The
+   applications start each other, so they have to stay together.
+2. Run this once in Terminal:
+   ```bash
+   find /Applications/OES -exec xattr -d com.apple.quarantine {} \; 2>/dev/null
+   ```
+   The build is signed ad hoc, not with a Developer ID, so macOS quarantines every file in it.
+   Right-click → Open is not enough: it clears one application, and the launcher then starts
+   others. macOS 15 no longer offers it at all.
+3. Open `launcher` from the `OES` folder.
+
+## What is in the folder
+
+| Program | What it is for |
+|---|---|
+| `launcher` | Keeps the list of bases: add one, then open it in the designer or the application |
+| `designer` | Builds the configuration and applies it to the database; see [The designer](Designer) |
+| `enterprise` | The application itself: working in the base |
+| `appserver` | Serves bases without a window; see [Application server](Application-server) |
+| `codeRunner` | Writes and runs a script on its own, with no base and no metadata |
+| `_fb/` | The Firebird engine. Keep it beside the programs |
+| `lang/` | The interface translations |
+
+## Starting without the launcher
+
+`designer` and `enterprise` accept the same options:
+
+| Option | Meaning |
+|---|---|
+| `--file=<folder>` | A file base: the folder that holds it |
+| `--server=<host>` `--dbport=<port>` `--db=<name>` | A PostgreSQL base |
+| `--user=<name>` `--password=<secret>` | The DBMS login (PostgreSQL) |
+| `--ibuser=<name>` `--ibpwd=<secret>` | A user of the base itself |
+| `--locale=en\|ru\|uk` | The interface language |
+
+`enterprise --debug` lets the designer's debugger attach to the running application.
+
+```bash
+enterprise --file=C:\bases\trade --ibuser=Admin --locale=en
+```
+
+## Next
+
+[First steps](First-steps): create a base and build a small application in it.
