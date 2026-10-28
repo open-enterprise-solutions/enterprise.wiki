@@ -2,11 +2,14 @@
 
 ## Which build
 
-- **Nightly**: built from `develop` every night that it changed, for Windows, Linux and macOS.
-  Each new build replaces the previous one at
-  [releases/tag/nightly](https://github.com/open-enterprise-solutions/enterprise/releases/tag/nightly).
-  Take this one: it has the current platform.
-- **Tagged releases** (`v1.3.0` and earlier) are older than the nightly.
+- **The latest release** — [`v2.0.0-preview.1`](https://github.com/open-enterprise-solutions/enterprise/releases/latest),
+  for Windows, Linux and macOS. Take this one to try the platform. Its packages are named
+  `oes-2.0.0-preview.1-…`; the steps below are the same, with that name in place of `oes-nightly-…`.
+- **Nightly**: built from `develop` every night that it changed. Each new build replaces the previous
+  one at [releases/tag/nightly](https://github.com/open-enterprise-solutions/enterprise/releases/tag/nightly).
+  Take it for what landed since the release.
+- Releases up to `v1.3.0` are the alpha (1.x): their programs do not talk to a 2.0 server, and their
+  bases are not carried over.
 
 Each package contains everything the programs need: the Firebird database engine, the
 PostgreSQL client and the interface translations. Nothing else has to be installed.
