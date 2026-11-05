@@ -27,16 +27,17 @@ cannot open these bases.
 
 ## Working with a base
 
-**`enterprise` opens an empty application.**
+**`enterprise-thin` opens an empty application.**
 The base's configuration is empty. Build it in the designer and apply it to the database first.
 
 **The application server refuses a base, or the designer refuses a base the server is
 serving.**
-A base is used either by application servers or by desktop programs (designer, `enterprise`),
-never by both at once. Close one side.
+A base is used either by application servers or by programs that open it as a file base
+(`designer-thin`, `enterprise-thin`), never by both at once. Close one side, or reach the base
+through the server: `--address=oes://<host>/<base>`.
 
 **Applying a configuration waits or is refused.**
-A change that restructures stored data needs the base to itself. Close `enterprise` and any
+A change that restructures stored data needs the base to itself. Close `enterprise-thin` and any
 other session on that base, then apply again.
 
 **Two designers are open, and the assistant edits the wrong one.**
@@ -73,8 +74,8 @@ An interrupted build or fetch left the submodule broken.
 `rm -rf src/3rdparty/wxWidgets`, then `git submodule update --init --recursive`.
 
 **`LNK1168: cannot open … for writing`.**
-A program from the output folder is still running and holds its file. Close `designer`,
-`enterprise`, `launcher` and `appserver`, then build again.
+A program from the output folder is still running and holds its file. Close `designer-thin`,
+`enterprise-thin`, `launcher`, `appcluster` and its `appserver` processes, then build again.
 
 **After `git pull`, the build crashes at start, or the linker asks for a function the sources no
 longer have.**

@@ -7,25 +7,33 @@ Clang on macOS, and CI runs the tests on all three. The full description is in
 ## Programs and libraries
 
 ```
- launcher   designer   enterprise   codeRunner        appserver   wenterprise-server
-     │          │           │            │                 │               │
-     └──────────┴─────┬─────┴────────────┘                 │               │
-                      ▼                                    │               ▼
-                 frontend          (desktop UI)            │           wfrontend   (web UI)
-                      │                                    │               │
-                      └──────────────────┬─────────────────┴───────────────┘
-                                         ▼
-                                      backend      (the engine, no UI)
-                                         │
-                        Firebird · PostgreSQL · ODBC · SQLite
+ designer-thin   enterprise-thin                 browser
+        │               │                           │
+        └───────┬───────┘                           ▼
+                ▼                               webserver
+            frmclient   (draws the forms)           │
+                │                                   │
+                │◄──── client protocol ────────────►│
+                ▼                                   ▼
+   fileserver (a file base,          appcluster ─► appserver, one or more per base
+   in the client's own process)                     │
+                │                                   │
+                └──────────────┬────────────────────┘
+                               ▼
+               frmserver   (the forms, on the server)
+                               ▼
+                backend    (the engine, no UI)
+                               │
+              Firebird · PostgreSQL · ODBC · SQLite
 ```
 
 | Part | What it does |
 |---|---|
-| **backend** | The engine: metadata, the compiler and bytecode interpreter, the query engine and the report composer, sessions, locks, jobs, the database layer, the debugger server, the MCP server. It has no UI |
-| **frontend** | The desktop interface: forms and their controls, the main window, editors |
-| **wfrontend** | The same forms and controls, drawn in a browser |
-| The programs | Each one picks how it holds a base and what kind of session it opens, then hands over to the libraries |
+| **backend** | The engine: metadata, the compiler and bytecode interpreter, the query engine and the report composer, sessions, locks, jobs, the database layer, the debugger server. It has no UI |
+| **frmserver** | The forms and their controls, held beside the engine; and the assistant's tools (MCP) |
+| **frmclient** | The thin client: draws what the server's forms say, sends back what the person did. It runs no configuration code |
+| **core** | Under every library: strings, numbers, dates, serialization, the query text, the network and TLS |
+| The programs | Each one picks how it reaches a base, then hands over to the libraries. `launcher` and `codeRunner` sit on the engine directly |
 
 ## Inside the engine
 
@@ -39,14 +47,15 @@ Clang on macOS, and CI runs the tests on all three. The full description is in
 | **Locks** | Record locks shared across processes, so two servers on one base do not overwrite each other |
 | **Jobs** | Scheduled and background jobs; a job runs once across all servers sharing a base |
 | **Database layer** | One interface over Firebird, PostgreSQL, ODBC and SQLite; every statement is prepared, never concatenated |
-| **Debugger** | A TCP server in the running application; the designer connects to it |
-| **MCP server** | The assistant's access to the designer: about a hundred tools, protected by a token, every call journalled |
+| **Debugger** | A server in the running process, on this machine's port 7700-7709; the designer connects to it |
+| **MCP server** | The assistant's access to the designer and the application: 132 tools, on a port of the person's own machine, protected by a token, every call journalled |
 
 ## Processes and bases
 
-A desktop program holds one base. The application server holds several. Every base has its own
-connection pool, sessions, locks, jobs and journal, and a thread always works for a definite
-base: there is no global "current" one.
+A program that opens a file base holds that one base. An application server holds one base too,
+and the cluster runs one or more of them per base, so a fault in one base's process does not reach
+the others. Every base has its own connection pool, sessions, locks, jobs and journal, and a thread
+always works for a definite base: there is no global "current" one.
 
 ## Databases
 
@@ -60,5 +69,5 @@ base: there is no global "current" one.
 ## Where to read more
 
 - [ARCHITECTURE.md](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/ARCHITECTURE.md): the system, directory by directory
-- [docs/public/](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/README.md): design documents (the client protocol, dates, event handlers, functional options, HTTP, JSON)
+- [docs/public/](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/README.md): design documents (numbers and dates, the query language, registers, access rights, reports, jobs, record locks, the debugger, the application cluster, the client protocol)
 - [development.md](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/development.md): how changes are made and reviewed

@@ -48,8 +48,7 @@ cmake --build --preset linux-release
   plain `cmd`. The presets take the compiler from the environment, and the plain "Developer
   Command Prompt" targets 32-bit.
 
-Other options: `-DOES_BUILD_WEB=ON` builds the web runtime (`wenterprise-server`), and
-`-DBUILD_TESTING=ON` builds the Google Test suites. The suites build only through CMake; the
+Other options: `-DBUILD_TESTING=ON` builds the Google Test suites. The suites build only through CMake; the
 Visual Studio solution has none.
 
 ## Build with Visual Studio (Windows)
