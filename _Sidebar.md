@@ -7,9 +7,9 @@
 3. [Building from source](Build-from-source)
 4. [First steps](First-steps)
 
-**The designer**
+**The studio**
 
-5. [The designer](Designer)
+5. [The studio](Studio)
 6. [The metadata tree](Metadata-tree)
 7. [Forms](Forms)
 8. [Modules and the language](Modules-and-language)

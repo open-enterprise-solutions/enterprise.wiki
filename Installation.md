@@ -11,6 +11,9 @@
 - Releases up to `v1.3.0` are the alpha (1.x): their programs do not talk to a 2.0 server, and their
   bases are not carried over.
 
+This guide follows the nightly. In `v2.0.0-preview.1` the studio is `designer-thin`, the workspace
+`enterprise-thin` and the code runner `codeRunner`; the launcher's buttons are *Enterprise*, *Web* and *Designer*.
+
 Each package contains everything the programs need: the Firebird database engine, the
 PostgreSQL client and the interface translations. Nothing else has to be installed.
 
@@ -49,35 +52,36 @@ cd oes
 
 | Program | What it is for |
 |---|---|
-| `launcher` | Keeps the list of bases: add one, then open it in the designer or the application |
-| `designer-thin` | Builds the configuration and applies it to the database; see [The designer](Designer) |
-| `enterprise-thin` | The application itself: working in the base |
+| `launcher` | Keeps the list of bases: add one, then open it in the studio or the workspace |
+| `appstudio` | The studio: builds the application and writes it into the database; see [The studio](Studio) |
+| `appworkspace` | The workspace: the application itself, working in the base |
 | `appcluster` | Serves bases without a window, a server process per base; see [Application server](Application-server) |
 | `appcluster-tray` | Shows the cluster's servers and starts, stops or restarts them |
 | `appserver` | The server the cluster starts for a base; by hand it only seals a password |
 | `webserver` | Serves the application to a browser |
-| `codeRunner` | Writes and runs a script on its own, with no base and no metadata |
+| `coderunner` | Writes and runs a script on its own, with no base and no metadata |
 | `_fb/` | The Firebird engine. Keep it beside the programs |
 | `lang/` | The interface translations |
 
 ## Starting without the launcher
 
-`designer-thin` and `enterprise-thin` accept the same options:
+`appstudio` and `appworkspace` accept the same options:
 
 | Option | Meaning |
 |---|---|
 | `--file=<folder>` | A file base: the folder that holds it |
 | `--address=oes://<host>[:port]/<base>` | A base an application server serves (`oess://` over TLS) |
+| `--address=https://<host>[:port]/<base>/` | A base a web server publishes, by its address as a browser shows it |
 | `--trusted=<file.pem>` | For `oess://`: the authorities to trust instead of the system's store |
 | `--server=<host>` `--dbport=<port>` `--db=<name>` | A PostgreSQL base |
 | `--user=<name>` `--password=<secret>` | The DBMS login (PostgreSQL) |
 | `--ibuser=<name>` `--ibpwd=<secret>` | A user of the base itself |
 | `--locale=en\|ru\|uk` | The interface language |
 
-`enterprise-thin --debug` lets the designer's debugger attach to the running application.
+`appworkspace --debug` lets the studio's debugger attach to the running workspace.
 
 ```bash
-enterprise-thin --file=C:\bases\trade --ibuser=Admin --locale=en
+appworkspace --file=C:\bases\trade --ibuser=Admin --locale=en
 ```
 
 ## Next

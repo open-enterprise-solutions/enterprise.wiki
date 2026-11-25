@@ -13,10 +13,10 @@ to make a first application, and how the parts fit together.
 3. [Building from source](Build-from-source): build it yourself on Windows, Linux or macOS
 4. [First steps](First-steps): a small stock application, from an empty base to a report
 
-**Working in the designer**
+**Working in the studio**
 
-5. [The designer](Designer): the window, the menus, saving and running
-6. [The metadata tree](Metadata-tree): every kind of object a configuration is made of
+5. [The studio](Studio): the window, the menus, saving and running
+6. [The metadata tree](Metadata-tree): every kind of object an application is made of
 7. [Forms](Forms): what the user sees, and how it is bound to data
 8. [Modules and the language](Modules-and-language): where code lives and what it looks like
 9. [Queries and reports](Queries-and-reports): reading data back
@@ -32,10 +32,14 @@ to make a first application, and how the parts fit together.
 - [Nightly build](https://github.com/open-enterprise-solutions/enterprise/releases/tag/nightly):
   the current platform for Windows, Linux and macOS
 - [README](https://github.com/open-enterprise-solutions/enterprise/blob/develop/readme.md):
-  the feature list
+  the feature list, platforms, tests and CI
 - [docs/](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/README.md):
   building, architecture, how changes are made
-- [Building a configuration with an assistant](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/ai-quickstart.md)
+- [Design documents](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/README.md):
+  how a subsystem works, what it guarantees and where it stops
+- [Building an application with an assistant](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/ai-quickstart.md)
+- [Release notes](https://github.com/open-enterprise-solutions/enterprise/tree/develop/docs/release-notes):
+  what each release changed, and what has changed since
 - [Issues](https://github.com/open-enterprise-solutions/enterprise/issues): bugs and requests
 
 ## License

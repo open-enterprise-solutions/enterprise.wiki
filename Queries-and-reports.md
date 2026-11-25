@@ -31,7 +31,7 @@ Also available: nested queries, temporary tables and query packages, `TOTALS BY 
 `CAST`, `VALUE(...)`, and parameters (`&Name`) that keep their type. A query runs as SQL on
 the server wherever possible, and in memory otherwise, with the same answer either way.
 
-The designer's **query constructor** edits a query visually, inside the string literal the
+The studio's **query constructor** edits a query visually, inside the string literal the
 caret is in.
 
 ## Running a query from code
@@ -72,4 +72,4 @@ The result is a spreadsheet document. It prints, and exports to Excel (`.xlsx`) 
 ## Templates and print forms
 
 A **template** is a spreadsheet layout with named areas. Code fills the areas and assembles a
-printable document: an invoice, a waybill, a payslip. The designer's template editor draws them.
+printable document: an invoice, a waybill, a payslip. The studio's template editor draws them.

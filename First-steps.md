@@ -2,15 +2,15 @@
 
 This page builds a small stock application: products, a receipt document that brings goods
 in, a register that keeps the balance, and a report that reads it. It takes about fifteen
-minutes and touches each part of the designer once.
+minutes and touches each part of the studio once.
 
 ## 1. Create a base
 
 1. Start `launcher` and press **Add**.
 2. Name the base `Stock`, choose **File (local database)**, and pick an empty folder.
-3. Press **Save connection**, select the base and press **Designer**.
+3. Press **Save connection**, select the base and press **Studio (GUI)**.
 
-The designer opens with an empty configuration. On the left is the
+The studio opens with an empty application. On the left is the
 [metadata tree](Metadata-tree); selecting anything in it shows its properties.
 
 ## 2. A catalog of products
@@ -53,12 +53,12 @@ The handler's name, `Posting`, is fixed: the platform calls it when the document
 writes the records it collected. The editor completes names as you type (Ctrl+Space), so the
 exact spelling of each field is always one keystroke away.
 
-## 5. Apply and run
+## 5. Update the database and run
 
-1. Press **Save metadata** on the toolbar. The designer writes the configuration into the base
+1. Press **Update database** on the toolbar. The studio writes the application into the base
    and creates the tables.
-2. **Debug → Start without debugging** starts **Enterprise** on the same base.
-3. In Enterprise, add two or three products, then create a receipt, fill its table and post it.
+2. **Debug → Start without debugging → Workspace (GUI)** starts the workspace on the same base.
+3. In the workspace, add two or three products, then create a receipt, fill its table and post it.
 
 You did not draw a single form. The platform generated them from the metadata. To draw your
 own, see [Forms](Forms).
@@ -85,7 +85,7 @@ or make it a **Report** and let the report composer group, total and print it. S
 
 ## Where next
 
-- Set a breakpoint in `Posting` and use **Debug → Start debugging** to step through it.
-- Add a role under **Common → Roles** to decide who may read and post receipts.
+- Set a breakpoint in `Posting` and use **Debug → Start debugging → Workspace (GUI)** to step through it.
+- Add a role under **Shared → Roles** to decide who may read and post receipts.
 - Let an assistant do the same steps:
-  [Building a configuration with an assistant](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/ai-quickstart.md).
+  [Building an application with an assistant](https://github.com/open-enterprise-solutions/enterprise/blob/develop/docs/public/ai-quickstart.md).

@@ -70,7 +70,7 @@ Keep `server.key` with `server.conf`: a sealed value does not open without it.
 
 ## Rules
 
-- **The designer creates a base** and its tables. The servers open existing bases and do not
+- **The studio creates a base** and its tables. The servers open existing bases and do not
   create them.
 - **Servers and file-base programs do not share a base.** Servers share a base with each other, and
   programs that open a file base share it with each other, but a server is refused a base a

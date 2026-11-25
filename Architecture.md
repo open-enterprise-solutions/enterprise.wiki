@@ -7,7 +7,7 @@ Clang on macOS, and CI runs the tests on all three. The full description is in
 ## Programs and libraries
 
 ```
- designer-thin   enterprise-thin                 browser
+   appstudio      appworkspace                   browser
         │               │                           │
         └───────┬───────┘                           ▼
                 ▼                               webserver
@@ -31,24 +31,25 @@ Clang on macOS, and CI runs the tests on all three. The full description is in
 |---|---|
 | **backend** | The engine: metadata, the compiler and bytecode interpreter, the query engine and the report composer, sessions, locks, jobs, the database layer, the debugger server. It has no UI |
 | **frmserver** | The forms and their controls, held beside the engine; and the assistant's tools (MCP) |
-| **frmclient** | The thin client: draws what the server's forms say, sends back what the person did. It runs no configuration code |
-| **core** | Under every library: strings, numbers, dates, serialization, the query text, the network and TLS |
-| The programs | Each one picks how it reaches a base, then hands over to the libraries. `launcher` and `codeRunner` sit on the engine directly |
+| **frmclient** | Under the studio and the workspace: draws what the server's forms say, sends back what the person did. It runs no application code |
+| **deskgui** | The desktop's user interface: the controls and dialogs the platform draws itself, the light and the dark look |
+| **core** | Under every library: strings, numbers, dates, serialization, the query text, the network and TLS, pictures (PNG and SVG) |
+| The programs | Each one picks how it reaches a base, then hands over to the libraries. `launcher` and `coderunner` sit on the engine directly |
 
 ## Inside the engine
 
 | Subsystem | What it does |
 |---|---|
-| **Metadata** | Holds the configuration as a tree of objects. Applying compares it with the base and changes the tables by a diff, showing the exact DDL first |
-| **Compiler** | Lexer, parser, bytecode (82 opcodes), interpreter, LINQ. Compiled modules are cached per configuration version |
+| **Metadata** | Holds the application as a tree of objects. Updating the database compares it with the base and changes the tables by a diff, showing the exact DDL first |
+| **Compiler** | Lexer, parser, bytecode (82 opcodes), interpreter, LINQ. Compiled modules are cached per application version |
 | **Query engine** | Parses the query language, renders it to the dialect of the database, or runs it in memory when SQL cannot express it |
 | **Composer** | Turns a report's settings into a query and its result into a spreadsheet |
 | **Sessions** | One per user, job or service. A session holds its connection, its running code and its windows |
 | **Locks** | Record locks shared across processes, so two servers on one base do not overwrite each other |
 | **Jobs** | Scheduled and background jobs; a job runs once across all servers sharing a base |
 | **Database layer** | One interface over Firebird, PostgreSQL, ODBC and SQLite; every statement is prepared, never concatenated |
-| **Debugger** | A server in the running process, on this machine's port 7700-7709; the designer connects to it |
-| **MCP server** | The assistant's access to the designer and the application: 132 tools, on a port of the person's own machine, protected by a token, every call journalled |
+| **Debugger** | A server in the running process, on this machine's port 7700-7709; the studio connects to it |
+| **MCP server** | The assistant's access to the studio and the workspace: about 140 tools, on a port of the person's own machine, protected by a token, every call journalled |
 
 ## Processes and bases
 

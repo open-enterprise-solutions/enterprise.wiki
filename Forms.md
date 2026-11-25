@@ -44,8 +44,8 @@ language and font size, and moves to the browser without being redrawn.
 ## Code on a form
 
 An event in a control's or the form's properties is bound to a procedure in the form's module.
-Rename or delete the handler in the editor and the designer offers to rename or delete the
+Rename or delete the handler in the editor and the studio offers to rename or delete the
 procedure with it.
 
-Do not assume data exists when the form opens. The designer previews forms without running
+Do not assume data exists when the form opens. The studio previews forms without running
 their data reads, so an open handler has to tolerate an empty source.
